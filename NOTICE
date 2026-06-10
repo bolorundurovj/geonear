@@ -1,0 +1,18 @@
+geonear
+=======
+
+A TypeScript port of rvgeocoder (https://github.com/sefitz/rvgeocoder) by
+Sefi Itzkovich, which is itself based on reverse-geocoder by Ajay Thampi
+(https://github.com/thampiman/reverse-geocoder) and reverse_geocode by
+Richard Penman.
+
+This work is distributed under the GNU Lesser General Public License v2.1
+(or, at your option, any later version). See LICENSE.
+
+Bundled data
+------------
+data/cities1000.bin is a repacked form of the GeoNames "cities with population
+greater than 1000" dataset (http://download.geonames.org/export/dump/),
+including admin1 and admin2 region names. GeoNames data is licensed under the
+Creative Commons Attribution 4.0 License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/

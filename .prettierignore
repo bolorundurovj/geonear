@@ -1,0 +1,9 @@
+dist/
+dist-test/
+node_modules/
+data/
+coverage/
+*.bin
+rg_cities1000.csv
+package-lock.json
+_*.mjs

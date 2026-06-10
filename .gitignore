@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-test/
+*.tsbuildinfo
+
+# Local scratch / build inputs (the published dataset lives in data/cities1000.bin)
+_*.mjs
+rg_cities1000.csv
+cities1000.zip
+admin1CodesASCII.txt
+admin2Codes.txt
+.idea
+.idea/

@@ -1,0 +1,85 @@
+{
+  "name": "geonear",
+  "version": "1.0.0",
+  "description": "Fast, offline reverse geocoding for Node and the browser. Finds the nearest city to any latitude/longitude using a 3D unit-sphere K-D tree over the GeoNames dataset. A TypeScript port of sefitz/rvgeocoder.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./data/cities1000.bin": "./data/cities1000.bin"
+  },
+  "files": [
+    "dist",
+    "data/cities1000.bin",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:data": "npm run build && node --experimental-strip-types scripts/build-data.ts",
+    "test": "npm run build && node --test test/*.test.ts",
+    "bench": "npm run build && node --experimental-strip-types scripts/bench.ts",
+    "prepublishOnly": "npm run build",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "reverse-geocode",
+    "reverse-geocoder",
+    "geocoding",
+    "geocode",
+    "offline",
+    "geonames",
+    "kdtree",
+    "nearest",
+    "latitude",
+    "longitude",
+    "gps",
+    "city",
+    "isomorphic"
+  ],
+  "author": "Bolorunduro Valiant-Joshua <bolorundurovb@duck.com>",
+  "license": "LGPL-2.1-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bolorundurovj/geonear.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.9.0",
+    "@types/node": "^20.12.0",
+    "eslint": "^9.9.0",
+    "eslint-config-prettier": "^9.1.0",
+    "husky": "^9.1.0",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.3.0",
+    "typescript": "^5.4.0",
+    "typescript-eslint": "^8.0.0"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "bugs": {
+    "url": "https://github.com/bolorundurovj/geonear/issues"
+  },
+  "homepage": "https://github.com/bolorundurovj/geonear#readme"
+}
